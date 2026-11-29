@@ -18,24 +18,25 @@ Each step (A1, A2, ...) and each lesson is one branch and one pull request into 
 
 ## Before any commit
 
-1. Use Node 22: `source ~/.nvm/nvm.sh && nvm use` (the default Node 18 fails).
-2. Run `npm run lint && npm run typecheck && npm run test && npm run build && npm run test:e2e`. All pass, no new warnings.
-3. Look at the page yourself: 1440 × 900 and 390 × 844, light and dark, keyboard only, reduced motion. Use the Chrome DevTools MCP. If its profile is locked by another session, leave it alone and use Playwright's Chromium from a scratchpad script.
-4. Check accessibility against WCAG 2.2 AA: keyboard only, visible focus, contrast, names and labels, headings and landmarks, reduced motion, no sideways scroll at 320 px. Fix what fails.
-5. Tick the boxes in `docs/10-implementation-plan.md`. If a decision changed, update the doc and add a row to the decision log in `docs/06-architecture.md`.
+1. Run the checks with Node 22, in one line: `source ~/.nvm/nvm.sh && nvm use && npm run lint && npm run typecheck && npm run test && npm run build && npm run test:e2e`. All pass, no new warnings. Each shell command starts again with the default Node 18, so put `source ~/.nvm/nvm.sh && nvm use &&` in front of every npm command.
+2. Look at the page yourself: 1440 × 900 and 390 × 844, light and dark, keyboard only, reduced motion. Use the Chrome DevTools MCP. If its profile is locked by another session, leave it alone and use Playwright's Chromium from a scratchpad script.
+3. Check accessibility against WCAG 2.2 AA: keyboard only, visible focus, contrast, names and labels, headings and landmarks, reduced motion, no sideways scroll at 320 px. Fix what fails.
+4. Tick the boxes in `docs/10-implementation-plan.md`. If a decision changed, update the doc and add a row to the decision log in `docs/06-architecture.md`.
 
 ## Commit, review, push, PR
 
 1. Ask Mohini which account to use before every commit, push and PR. Ask even if she named the account earlier in the conversation. An earlier answer does not count for a new commit. Show the author `mohini <chauhanmohinii18@gmail.com>` and the remote `git@github.com-moh:mohini-chauhan/mohini-chauhan.github.io.git`. Wait for her answer. A hook also asks: answer it too.
 2. Add files by name (`git add <path> ...`), never with `git add -A` or `git add .`. Check `git diff --cached --stat` before you commit. Commit `.claude/skills/`. Never commit `.claude/settings.local.json`.
 3. Commit with the repo-local author. The message says what changed and why, in plain English.
-4. A fresh reviewer subagent reads `git diff v2...HEAD` with the spec docs, not your conclusions. Fix Critical and Important findings with a failing test first. List Minor ones in your summary.
+4. A fresh reviewer subagent reads `git diff v2...HEAD` with the spec docs, not your conclusions. Tell Mohini the Critical and Important findings and the fixes that you propose. Wait for her yes. For a code fix, write a failing test first. List the Minor findings in your summary.
 5. Before the push, run `ssh -T git@github.com-moh`. It must answer "Hi mohini-chauhan!". It exits with code 1 even when it works, so read the message. Then push.
-6. Open the PR with gh pinned to the account. Stop if the token is empty, because gh then falls back to the active account, which can be the work account:
+6. Before each `gh` command that changes something on GitHub (create, merge, comment, close), ask Mohini which account to use. Pin gh to that account in the same line. Stop if the token is empty, because gh then falls back to the active account, which can be the work account. Open the PR:
    `TOKEN=$(gh auth token --user mohini-chauhan) && [ -n "$TOKEN" ] && GH_TOKEN=$TOKEN gh pr create --repo mohini-chauhan/mohini-chauhan.github.io --base v2 ...`
-7. Wait for the checks, pinned the same way: `gh pr checks <n> --watch`.
+7. Wait for the checks, with the account that she chose for the PR:
+   `TOKEN=$(gh auth token --user mohini-chauhan) && [ -n "$TOKEN" ] && GH_TOKEN=$TOKEN gh pr checks <n> --repo mohini-chauhan/mohini-chauhan.github.io --watch`
 8. Stop. Tell Mohini in ASD-STE100: what changed and why, what you changed for accessibility and why, what you decided for her, the open `TODO(mohini)` items, and how to check it in the browser. Wait for her go-ahead.
-9. On her go-ahead only, pinned the same way: `gh pr merge <n> --merge --delete-branch`.
+9. On her go-ahead only, ask which account merges the PR. Then:
+   `TOKEN=$(gh auth token --user mohini-chauhan) && [ -n "$TOKEN" ] && GH_TOKEN=$TOKEN gh pr merge <n> --repo mohini-chauhan/mohini-chauhan.github.io --merge --delete-branch`
 
 ## Never
 

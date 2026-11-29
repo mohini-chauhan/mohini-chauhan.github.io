@@ -1,6 +1,6 @@
 ---
 name: working-step-by-step
-description: Use at the start of any task in this portfolio repo, and whenever explaining a term, a decision or context to Mohini, brainstorming, asking her a question, showing her a page or mockup, summarising work, or before changing a file.
+description: Use when starting any task in this portfolio repo, and when explaining a term, a decision or context to Mohini, brainstorming, asking her a question, showing her a page or mockup, summarising work, or before changing a file.
 ---
 
 # Working step by step

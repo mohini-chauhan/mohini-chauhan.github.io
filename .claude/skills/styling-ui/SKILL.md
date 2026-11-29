@@ -29,12 +29,23 @@ Style with Tailwind CSS, themed from the design tokens, so every colour, size an
 **Current state:** Tailwind is not installed yet, and `src/styles/tokens.css` holds plain CSS variables. The first Tailwind step does these three things, after Mohini says yes:
 
 1. Check with `npm view @tailwindcss/vite peerDependencies` that it supports Vite 8. If it does not, stop and ask Mohini.
-2. Move the tokens into an `@theme` block.
-3. Check `global.css`. A rule outside a cascade layer overrides Tailwind's utilities, so move it into a layer or remove it.
+2. Add an `@theme inline` block that maps each colour token to a Tailwind name. Do not rename the tokens, because `global.css`, `room.css` and docs 08 and 12 use the names from doc 12.
+3. Check `global.css`. A rule outside a cascade layer overrides Tailwind's utilities, so move such rules into a layer. Keep the `:focus-visible` rule outside every layer, so no utility can hide the focus ring.
 
 **After that step:**
 
-- The tokens from doc 12 live in `src/styles/tokens.css` as an `@theme` block. Each token is then a utility class (`bg-gold`) and a CSS variable (`var(--color-gold)`).
+- Tailwind makes colour classes only from names that start with `--color-`. So `tokens.css` keeps the doc 12 names, and an `@theme inline` block points the Tailwind names at them:
+
+  ```css
+  @theme inline {
+    --color-gold: var(--gold);
+    --color-on-gold: var(--on-gold);
+  }
+  ```
+
+  Then `bg-gold` is a class and `var(--gold)` still works.
+- The dark theme changes the doc 12 variables inside `@media (prefers-color-scheme: dark)`. The Tailwind classes point at those variables, so they change too.
+- For a token that does not change with the theme, such as `--radius-button`, use the variable syntax: `rounded-(--radius-button)`.
 - three.js cannot read CSS variables, so `src/room/scene/colors.ts` mirrors the 3D colours. Change both together.
 - A new colour goes into `tokens.css` and doc 12 first. Never put a raw hex value in a component.
 - Write plain CSS only for what utilities cannot do, such as print rules and `::marker`.
@@ -50,11 +61,12 @@ export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 ```
 
 ```tsx
-const button = cva('inline-flex min-h-11 items-center rounded-button px-4 font-bold', {
+const button = cva('inline-flex min-h-11 items-center rounded-(--radius-button) px-4 font-bold', {
   variants: {
     intent: {
       primary: 'bg-gold text-on-gold',
-      secondary: 'border border-line bg-surface',
+      // The border takes the text colour, so the button edge passes 3:1.
+      secondary: 'border border-current bg-transparent',
     },
   },
   defaultVariants: { intent: 'secondary' },
@@ -72,9 +84,9 @@ const button = cva('inline-flex min-h-11 items-center rounded-button px-4 font-b
 ## Accessibility (WCAG 2.2 AA)
 
 - Contrast in light and dark: 4.5:1 for body text, 3:1 for large text and UI borders that carry meaning. Accent colours are decoration (bars, dots, rules). Use one as text only after you check its contrast.
-- A border that is the only visible edge of a control needs 3:1 against the background (WCAG 1.4.11). `--line-light` (1.25:1 on white) and `--line-dark` (about 1.5:1 on `--bg`) are too faint for that, so use them only for decoration, such as dividers.
-- The focus ring from `global.css` shows on every control.
-- Targets are 44 px or larger.
+- House rule, stricter than WCAG 1.4.11: a border that is the only visible edge of a control needs 3:1 against the background. `--line-light` (1.25:1 on white) and `--line-dark` (about 1.5:1 on `--bg`) are too faint for that, so use them only for decoration, such as dividers.
+- The focus ring from `global.css` shows on every control. Do not add `outline-*`, `ring-*` or `shadow-*` classes that replace it on focus.
+- House rule: targets are 44 px or larger. WCAG 2.2 AA asks for 24 px (2.5.8), and 44 px is the AAA level (2.5.5).
 - No sideways scroll at 320 px. Check at 1440 × 900 and 390 × 844.
 - Never show information by colour alone.
 - After the change, tell Mohini what you changed for accessibility and why.

@@ -20,10 +20,12 @@ Every word and number on the site comes from `src/content/portfolio.ts`. Every c
 
 Not in code, docs, commits, PR bodies or chat summaries:
 
-- the real video SDK names, internal tool names or client names
-- the names of her 2026 projects at Intellect
+- the real name of a work UI, a work project or a work repo, at any company where Mohini worked
+- the real names of video SDKs, internal tools or clients
 
-Use the generic names already in `portfolio.ts`, such as "the video SDK package" and "the chat SDK package".
+Use generic names, such as "the video SDK package" and "the chat SDK package". Never imitate a real company's UI.
+
+Her side projects in `portfolio.ts` (for example Unikaksha) are not related to any company, so their names stay.
 
 If you are not sure that a detail is safe to share, stop the task. Ask Mohini one clear question. Do not write the detail anywhere until she answers.
 
