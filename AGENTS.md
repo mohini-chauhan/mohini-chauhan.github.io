@@ -16,8 +16,19 @@ You are building Mohini Chauhan's new portfolio: a 3D "control room" that visito
 
 - Work one phase at a time from `docs/10-implementation-plan.md`. At the end of each step or lesson in `docs/13-learning-path.md`, stop. Summarise what changed, tick the boxes in the plan, and tell Mohini exactly how to check it in the browser. Wait for her go-ahead before starting the next step or lesson.
 - Keep the docs true. If you change a decision, update the doc in the same change and note it in the "Decision log" at the bottom of `docs/06-architecture.md`.
-- When something isn't decided, check `docs/11-open-questions.md`. Use the default listed there and carry on. Don't block on it.
+- When something is not decided, ask Mohini. Give the default from `docs/11-open-questions.md` as the suggested answer.
 - Prefer small, reviewable commits with clear messages.
+
+## Skills
+
+Claude Code loads these from `.claude/skills/` when a task matches. Other agents: read the one that fits your task before you start.
+
+- `working-step-by-step`: how to explain, ask and get approval (every task)
+- `shipping-a-step`: branches, checks, commits, pull requests and merges
+- `teaching-a-lesson`: how to run a 3D lesson from `docs/13-learning-path.md`
+- `writing-portfolio-content`: content, honesty, NDA and UI text rules
+- `styling-ui`: Tailwind, `cn()`, `cva`, Motion and accessibility for DOM UI
+- `building-3d-scenes`: rules for three.js and React Three Fiber code
 
 ## Stack (verified November 2026, re-check before installing)
 
@@ -25,6 +36,7 @@ You are building Mohini Chauhan's new portfolio: a 3D "control room" that visito
 - Vite 8, React 19.3, TypeScript 6.0 (not 7.x: typescript-eslint doesn't support 7 yet)
 - three 0.187, @react-three/fiber 9.8 (needs React 19.0 to 19.3), @react-three/drei 10.7, @react-three/postprocessing 3.2
 - zustand 5 for app state
+- Styling: Tailwind CSS v4 (`@tailwindcss/vite`), `clsx`, `tailwind-merge`, `class-variance-authority` and Motion (`motion`, formerly Framer Motion). Not installed yet: check each version before you install it
 - Vitest 5 and Playwright 1.65 for tests; knip and size-limit for PR checks
 - Fonts: Albert Sans, self-hosted via `@fontsource-variable/albert-sans` or `@fontsource/albert-sans`
 

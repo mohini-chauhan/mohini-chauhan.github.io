@@ -1,6 +1,6 @@
 # 11 · Open questions
 
-Mohini: answer these when you can by editing the "Answer" column. Agent: use the default until there's an answer, and never block on these.
+Mohini: answer these when you can by editing the "Answer" column. Agent: when a question here matters for your task, ask Mohini, and give the default as the suggested answer.
 
 | # | Question | Default until answered | Answer |
 |---|---|---|---|

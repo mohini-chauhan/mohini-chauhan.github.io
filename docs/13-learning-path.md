@@ -50,7 +50,7 @@ Mohini picked C: "create the room, then add the different elements".
 - **This repo**, `mohini-chauhan/mohini-chauhan.github.io`, under Mohini's personal account `mohini-chauhan` *(Mohini, 24 Nov 2026)*. The handoff was copied in without `reference/`. `reference/` stays on disk but is gitignored, and `mohini-prototypes-v2/` is never committed or pushed *(Mohini, 24 Nov 2026)*.
 - **Branches.** `v1` is a backup of the old site's `main`. `v2` holds the new site. Each step and lesson is one branch and one pull request into `v2`. At launch, `v2` merges into `main` *(Mohini, 24 Nov 2026)*.
 - **The old site stays live until launch.** It's served from the `gh-pages` branch and only changes when `npm run deploy` runs, so nothing new is deployed before Phase 6 *(Mohini, 24 Nov 2026)*.
-- **Public from the first push**, because this repo is public. Commits use the repo-local author `mohini <chauhanmohini18@gmail.com>` *(Mohini, 24 Nov 2026)*, never the work email from the global git config. A1 adds a minimal `pr-checks.yml` (lint, typecheck, unit tests, build, e2e tests). The sticky PR comment with sizes and unused assets comes in Phase 6, as doc 09 says. Reason: a real PR history can't be rebuilt later, and it keeps Part F possible. It also lets Mohini see her own project 3 working on her own code from week one. *(My call.)*
+- **Public from the first push**, because this repo is public. Commits use the repo-local author `mohini <chauhanmohinii18@gmail.com>` *(Mohini, 24 Nov 2026)*, never the work email from the global git config. A1 adds a minimal `pr-checks.yml` (lint, typecheck, unit tests, build, e2e tests). The sticky PR comment with sizes and unused assets comes in Phase 6, as doc 09 says. Reason: a real PR history can't be rebuilt later, and it keeps Part F possible. It also lets Mohini see her own project 3 working on her own code from week one. *(My call.)*
 - `profile/` (the older Bun rewrite) is left untouched and not reused. Nothing from `profile/public/resume/` is carried over, because it holds someone else's resume.
 
 ## The path
@@ -138,7 +138,7 @@ A2 checked `portfolio.ts` line by line against Mohini's latest resume (the PDF i
 
 ## Open decisions for Mohini
 
-Until answered, use the default (AGENTS.md: don't block).
+Until answered, ask Mohini and give the default as the suggested answer (AGENTS.md).
 
 | # | Decision | Default until answered |
 |---|---|---|

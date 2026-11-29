@@ -9,7 +9,7 @@
 | 3D | three 0.187, @react-three/fiber 9.8, @react-three/drei 10.7 | R3F 9 needs React 19.0 to 19.3 |
 | Effects | @react-three/postprocessing 3.2 (Bloom, ToneMapping) | Bloom in the room only |
 | State | zustand 5 | One store; see the model in doc 05 |
-| Styles | Plain CSS with CSS variables from `src/styles/tokens.css` | CSS modules are fine. No UI kit needed. |
+| Styles | Tailwind CSS v4 (`@tailwindcss/vite`), themed from `src/styles/tokens.css`. `clsx` and `tailwind-merge` (in a `cn()` helper) and `cva` for conditional classes and variants. Motion (formerly Framer Motion) for DOM UI animation | No UI kit. The Classic page uses Tailwind transitions, because it sends no React to the browser. 3D objects animate with `useFrame`. See the `styling-ui` skill |
 | Fonts | Albert Sans, self-hosted via Fontsource | Wait for `document.fonts.load` before painting canvas textures |
 | Tests | Vitest 5, Testing Library, Playwright 1.65 | See doc 08 |
 | Checks | ESLint 10 + typescript-eslint, knip, size-limit | See doc 09 |
@@ -107,3 +107,4 @@ Record changes to any decision above here, with the date and the reason.
 | 2026-11-24 | Build in the user-site repo on branch `v2` instead of a new `portfolio` repo | Mohini's choice. Nothing to move at launch, and the live site deploys from `gh-pages`, so `v2` can't affect it |
 | 2026-11-24 | `noThreeInClassic` build check instead of size-limit for "no three.js in Classic" | It checks the classic page's module graph, so it holds however chunks are split. The e2e string check missed tree-shaken imports (A1 review point 3) |
 | 2026-11-24 | `build.chunkSizeWarningLimit` set to 1400 kB | three.js alone is over Vite's 500 kB default, so every build warned. 1400 kB minified is roughly doc 08's 380 KB gzip budget, so the warning now means something |
+| 2026-11-29 | Tailwind CSS v4 instead of plain CSS, with `clsx`, `tailwind-merge` and `cva` for conditional classes and variants, and Motion for DOM UI animation | Mohini's choice. Versions are chosen and recorded when the packages are installed |
